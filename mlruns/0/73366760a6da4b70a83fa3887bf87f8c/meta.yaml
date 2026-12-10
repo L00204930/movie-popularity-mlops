@@ -1,0 +1,14 @@
+artifact_uri: file:///home/madeline_villasante/movie-popularity-mlops/mlruns/0/73366760a6da4b70a83fa3887bf87f8c/artifacts
+end_time: 1796925726447
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 73366760a6da4b70a83fa3887bf87f8c
+run_name: skittish-bear-179
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796925722207
+status: 3
+tags: []
+user_id: madeline_villasante

@@ -1,0 +1,36 @@
+name: Continuous Training
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  retrain:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Preprocessing
+        run: |
+          python training/preprocess.py
+
+      - name: Run Training
+        run: |
+          python training/train_model.py
+
+      - name: Register Model
+        run: |
+          python training/register_model.py
