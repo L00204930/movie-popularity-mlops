@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: movie-popularity-api
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: movie-popularity-api
+
+  template:
+
+    metadata:
+      labels:
+        app: movie-popularity-api
+
+    spec:
+
+      containers:
+
+      - name: movie-popularity-api
+
+        image: madelinev/movie-popularity-api:latest
+
+        ports:
+        - containerPort: 5000
