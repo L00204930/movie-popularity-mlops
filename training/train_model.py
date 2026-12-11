@@ -74,15 +74,29 @@ print(f"RMSE: {rmse}")
 print(f"MAE: {mae}")
 print(f"R2: {r2}")
 
-# Save model
+
+# Read current model version
+
+with open("models/version.txt", "r") as f:
+    version = int(f.read().strip())
+
+# Save latest model
 
 joblib.dump(
     model,
     "models/movie_model.pkl"
 )
 
-# Save metrics
+# Save versioned model
 
+joblib.dump(
+    model,
+    f"models/versions/movie_model_v{version}.pkl"
+)
+
+print(f"Saved model version v{version}")
+
+# Save metrics
 with open(
     "models/metrics.txt",
     "w"
