@@ -1,0 +1,10 @@
+artifact_location: file:///home/madeline_villasante/movie-popularity-mlops/mlruns/0/models/m-4d8117dca07e42599049d3e1ba2d8310/artifacts
+creation_timestamp: 1796925722230
+experiment_id: '0'
+last_updated_timestamp: 1796925726444
+model_id: m-4d8117dca07e42599049d3e1ba2d8310
+model_type: null
+name: movie_model
+source_run_id: 73366760a6da4b70a83fa3887bf87f8c
+status: 2
+status_message: null

@@ -1,0 +1,44 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: movie-popularity-testing
+  namespace: argocd
+
+spec:
+  destination:
+    namespace: testing
+    server: https://kubernetes.default.svc
+
+  project: default
+
+  source:
+    repoURL: https://github.com/L00204930/movie-popularity-mlops.git
+    targetRevision: production
+    path: k8s
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: movie-popularity-production
+  namespace: argocd
+
+spec:
+  destination:
+    namespace: production
+    server: https://kubernetes.default.svc
+
+  project: default
+
+  source:
+    repoURL: https://github.com/L00204930/movie-popularity-mlops.git
+    targetRevision: production
+    path: k8s
